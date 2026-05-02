@@ -1,0 +1,32 @@
+node_name = "edge-a"
+token = "replace-with-shared-token"
+
+listen_enabled = true
+listen_addr = "0.0.0.0:7000"
+
+peers = [
+  "ws://10.0.0.2:7000/",
+  "wss://edge.example.com/ws",
+]
+
+socks5_listen = "127.0.0.1:1080"
+http_proxy_listen = "127.0.0.1:8080"
+
+# Optional fixed local bind for outbound sockets.
+# outbound_bind = "0.0.0.0:0"
+
+log_level = "info"
+
+candidate_paths = 3
+owner_tombstone_ttl_secs = 10
+
+max_frame_size = 65536
+max_concurrent_streams = 4096
+
+udp_focus = ["dns", "quic"]
+
+# OpenSSH ProxyCommand example for direct-node access:
+# ssh -o ProxyCommand="tinytier --config docs/config.example.toml --listen-enabled false --proxy-command %h %p" user@node-b
+#
+# Configure a default egress node for ProxyCommand and local HTTP/SOCKS5 proxy requests:
+# tinytier --config docs/config.example.toml --listen-enabled false --proxy-command %h %p --default-exit-node edge-b
